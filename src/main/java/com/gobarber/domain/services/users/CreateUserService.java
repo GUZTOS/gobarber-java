@@ -2,6 +2,8 @@ package com.gobarber.domain.services.users;
 
 import java.time.Instant;
 
+import com.gobarber.domain.bases.Service;
+
 import com.gobarber.domain.interfaces.IUserRepository;
 
 import com.gobarber.domain.entities.User;
@@ -14,38 +16,38 @@ import com.gobarber.domain.usecases.UsersUsecase;
 import com.gobarber.core.adapters.models.IHashAdapter;
 import com.gobarber.core.adapters.models.ITokenAdapter;
 
-public class CreateUserService {
-  public record Request(String name, String email, String password, String location, String avatar) {
+public class CreateUserService
+    extends
+      Service<CreateUserService.Request, CreateUserService.Response, IUserRepository, UsersUsecase, User.Factory> {
+  public record Request(String name, String email, String password, String location,
+      String avatar) implements ServiceRequest {
     public Request(String name, String email, String password, String location) {
       this(name, email, password, location, null);
     }
   }
 
-  public record Response(UserOutput user, String token) {}
-
   public record UserOutput(String id, String name, String email, String location, String avatar, Instant createdAt,
-      Instant updatedAt) {}
+      Instant updatedAt) implements ServiceOutput {}
 
-  private final IUserRepository usersRepository;
-  private final UsersUsecase usersUsecase;
+  public record Response(UserOutput output, String token) implements ServiceResponse<UserOutput> {}
+
   private final IHashAdapter hashAdapter;
   private final ITokenAdapter tokenAdapter;
-  private final User.Factory userFactory;
 
   public CreateUserService(IUserRepository usersRepository, UsersUsecase usersUsecase, IHashAdapter hashAdapter,
       ITokenAdapter tokenAdapter) {
-    this.usersRepository = usersRepository;
-    this.usersUsecase = usersUsecase;
+    super(usersRepository, usersUsecase, new User.Factory());
+
     this.hashAdapter = hashAdapter;
     this.tokenAdapter = tokenAdapter;
-    this.userFactory = new User.Factory();
   }
 
+  @Override
   public Either<AppError, Response> handle(Request request) {
-    this.usersUsecase.checkUserAlreadyExists(request.email());
+    this.usecase.checkUserAlreadyExists(request.email());
 
-    var userOrError = this.userFactory.create(new User.CreateProps(request.name(), request.email(), request.password(),
-        request.location(), request.avatar()));
+    var userOrError = this.entityFactory.create(new User.CreateProps(request.name(), request.email(),
+        request.password(), request.location(), request.avatar()));
 
     if (userOrError instanceof Either.Left<AppError, User> left) {
       return Either.left(left.value());
@@ -55,7 +57,7 @@ public class CreateUserService {
 
     validUser.password = this.hashAdapter.generateHash(request.password());
 
-    User savedUser = this.usersRepository.save(validUser);
+    User savedUser = this.repository.save(validUser);
 
     String token = this.tokenAdapter.createToken(savedUser.getId());
 

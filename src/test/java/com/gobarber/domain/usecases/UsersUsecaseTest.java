@@ -19,7 +19,7 @@ class UsersUsecaseTest {
   private final String email = "john@doe.com";
   private final String password = "johndoe";
   private final String location = "Somewhere Over the Rainbow";
-  
+
   private final User.Factory userFactory = new User.Factory();
   private InMemoryUserRepository usersRepository;
   private UsersUsecase sut;
@@ -30,8 +30,7 @@ class UsersUsecaseTest {
     usersRepository = new InMemoryUserRepository();
     sut = new UsersUsecase(usersRepository);
 
-    var response = userFactory
-        .create(new User.CreateProps(name, email, password, location));
+    var response = userFactory.create(new User.CreateProps(name, email, password, location));
     user = ((Either.Right<AppError, User>) response).value();
 
     usersRepository.items.add(user);

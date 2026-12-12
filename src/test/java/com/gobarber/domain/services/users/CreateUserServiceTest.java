@@ -55,8 +55,8 @@ class CreateUserServiceTest {
     var data = ((Either.Right<AppError, CreateUserService.Response>) response).value();
 
     assertNotNull(data);
-    assertEquals(name, data.user().name());
-    assertEquals(email, data.user().email());
+    assertEquals(name, data.output().name());
+    assertEquals(email, data.output().email());
 
     var savedUser = env.usersRepository().items.get(0);
 
@@ -66,7 +66,7 @@ class CreateUserServiceTest {
     var verifiedUserId = env.tokenAdapter().verifyToken(data.token());
 
     assertTrue(verifiedUserId.isPresent());
-    assertEquals(data.user().id(), verifiedUserId.get());
+    assertEquals(data.output().id(), verifiedUserId.get());
   }
 
   @Test
