@@ -42,9 +42,12 @@ public record Request(String email, String password) implements ServiceRequest {
   }
 
   @Override
-  public Either<AppError, Response> handle(Request request) {
+public Either<AppError, Response> handle(Request request) {
+  if (request == null || request.email() == null || request.password() == null) {
+    return Either.left(InvalidCredentialsError.invalidCredentials());
+  }
 
-    var userOptional = this.repository.findByEmail(request.email());
+  var userOptional = this.repository.findByEmail(request.email());
 
     if (userOptional.isEmpty()) {
         return Either.left(InvalidCredentialsError.invalidCredentials());
