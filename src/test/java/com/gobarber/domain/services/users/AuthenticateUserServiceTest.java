@@ -28,7 +28,7 @@ class AuthenticateUserServiceTest {
 
   private SutOutput env;
 
-  // 1. Prepara o ambiente limpo em memória
+  // 1. Sets up a clean environment in memory
   private SutOutput makeSut() {
     var usersRepository = new InMemoryUserRepository();
     var hashAdapter = new HashAdapter(DEFAULT_HASH_ITERATIONS);
@@ -39,13 +39,13 @@ class AuthenticateUserServiceTest {
     return new SutOutput(sut, usersRepository, hashAdapter, tokenAdapter);
   }
 
-  // 2. Roda antes de cada teste (abre e fecha aqui mesmo)
+  // 2. Run it before each test (open and close it right here)
   @BeforeEach
   void setUp() {
     env = makeSut();
   }
 
-  // 3. Método auxiliar para simular um usuário já cadastrado
+  // 3. Auxiliary method for simulating a registered user
   private User registerUser() {
     var userOrError = new User.Factory().create(
         new User.CreateProps(name, email, password, location));
@@ -56,7 +56,7 @@ class AuthenticateUserServiceTest {
     return env.usersRepository().save(validUser);
   }
 
-  // 4. Cenário 1: Login com sucesso
+  // 4. Scenario 1: Successful login
   @Test
   void shouldBeAbleToAuthenticateUser() {
     var savedUser = registerUser();
@@ -77,7 +77,7 @@ class AuthenticateUserServiceTest {
     assertEquals(savedUser.getId(), verifiedUserId.get());
   }
 
-  // 5. Cenário 2: E-mail não encontrado
+  // 5. Scenario 2: Email not found
   @Test
   void shouldNotAuthenticateWithNonExistentEmail() {
     var response = env.sut().handle(
@@ -90,7 +90,7 @@ class AuthenticateUserServiceTest {
     }
   }
 
-  // 6. Cenário 3: Senha incorreta
+  // 6. Scenario 3: Incorrect password
   @Test
   void shouldNotAuthenticateWithWrongPassword() {
     registerUser();
