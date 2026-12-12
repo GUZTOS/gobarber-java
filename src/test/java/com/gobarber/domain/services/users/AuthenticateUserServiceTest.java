@@ -87,6 +87,7 @@ class AuthenticateUserServiceTest {
 
     if (response instanceof Either.Left<AppError, AuthenticateUserService.Response> left) {
       assertInstanceOf(InvalidCredentialsError.class, left.value());
+      assertEquals(InvalidCredentialsError.invalidCredentials().getMessage(), left.value().getMessage());
     }
   }
 
@@ -102,6 +103,7 @@ class AuthenticateUserServiceTest {
 
     if (response instanceof Either.Left<AppError, AuthenticateUserService.Response> left) {
       assertInstanceOf(InvalidCredentialsError.class, left.value());
+      assertEquals(InvalidCredentialsError.invalidCredentials().getMessage(), left.value().getMessage());
     }
   }
 }
