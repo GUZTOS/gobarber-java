@@ -17,7 +17,6 @@ import com.gobarber.core.adapters.models.IHashAdapter;
 import com.gobarber.core.adapters.models.ITokenAdapter;
 /**
  * Authenticates a user with email and password and returns a JWT token.
- * AuthenticateUserService
  */
 public class AuthenticateUserService
     extends

@@ -3,7 +3,6 @@ package com.gobarber.domain.shared.errors;
 import com.gobarber.domain.shared.AppError;
 /**
  * Domain error returned when authentication fails due to invalid email or password.
- * InvalidCredentialsError
  */
 public class InvalidCredentialsError extends AppError {
   public enum Reason {
