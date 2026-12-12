@@ -42,7 +42,8 @@ class UserTest {
     }
   }
 
-  // Verifys if is possible to retrive the User ID, if it is not must throw MISSING_ID error
+  // Verifys if is possible to retrive the User ID, if it is not must throw
+  // MISSING_ID error
   @Test
   void mustNotUpdateUserWhenCurrentUserIsNull() {
     var updatedProps = User.UpdateProps.builder().name(newName).build();
@@ -58,7 +59,8 @@ class UserTest {
     }
   }
 
-  // Verifys if all the paramaters are blank or empty, if it is must throw an EMPTY_PROPS error
+  // Verifys if all the paramaters are blank or empty, if it is must throw an
+  // EMPTY_PROPS error
   @Test
   void mustNotUpdateWhenBuilderIsEmpty() {
     var emptyProps = User.UpdateProps.builder().build();
@@ -106,10 +108,11 @@ class UserTest {
 
     User updatedUser = ((Either.Right<AppError, User>) updatedResponse).value();
 
-     assertNotNull(updatedUser.getId());
+    assertNotNull(updatedUser.getId());
     assertEquals(currentResponse.getId(), updatedUser.getId());
-        assertNotEquals(currentResponse.password, updatedUser.password); // Ensures new values are different from the old ones
-        assertNotEquals(currentResponse.location, updatedUser.location);
+    assertNotEquals(currentResponse.password, updatedUser.password); // Ensures new values are different from the old
+                                                                     // ones
+    assertNotEquals(currentResponse.location, updatedUser.location);
     assertEquals(name, updatedUser.name.value); // Immutable data
     assertEquals(email, updatedUser.email);
     assertEquals(newPassword, updatedUser.password); // New data
@@ -124,14 +127,14 @@ class UserTest {
 
     User updatedUser = ((Either.Right<AppError, User>) updatedResponse).value();
 
-     assertNotNull(updatedUser.getId());
+    assertNotNull(updatedUser.getId());
     assertEquals(currentResponse.getId(), updatedUser.getId());
-    assertNotEquals(currentResponse.name.value, updatedUser.name.value);         
+    assertNotEquals(currentResponse.name.value, updatedUser.name.value);
     assertNotEquals(currentResponse.password, updatedUser.password);
-        assertNotEquals(currentResponse.location, updatedUser.location);
-    assertEquals(newName, updatedUser.name.value);     
+    assertNotEquals(currentResponse.location, updatedUser.location);
+    assertEquals(newName, updatedUser.name.value);
     assertEquals(email, updatedUser.email);
-    assertEquals(newPassword, updatedUser.password); 
+    assertEquals(newPassword, updatedUser.password);
     assertEquals(newLocation, updatedUser.location);
   }
 }

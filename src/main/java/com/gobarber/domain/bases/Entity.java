@@ -24,4 +24,12 @@ public abstract class Entity<T> {
   public String getId() {
     return this._id;
   }
+
+  public Instant getCreatedAt() {
+    return this.createdAt;
+  }
+
+  public Instant getUpdatedAt() {
+    return this.updatedAt;
+  }
 }
