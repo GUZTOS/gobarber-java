@@ -70,6 +70,11 @@ class AuthenticateUserServiceTest {
     assertNotNull(data);
     assertEquals(savedUser.getId(), data.output().id());
     assertEquals(email, data.output().email());
+    assertNotNull(data);
+    assertEquals(savedUser.getId(), data.output().id());
+    assertEquals(email, data.output().email());
+    assertEquals(name, data.output().name());
+    assertEquals(location, data.output().location());
 
     var verifiedUserId = env.tokenAdapter().verifyToken(data.token());
 
