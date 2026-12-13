@@ -8,11 +8,10 @@ import org.junit.jupiter.api.Test;
 import java.util.Map;
 
 import com.gobarber.domain.services.users.CreateUserService;
-import com.gobarber.inmemory.InMemoryUserRepository;
-import com.gobarber.domain.usecases.UsersUsecase;
 
-import com.gobarber.core.adapters.implementations.HashAdapter;
-import com.gobarber.core.adapters.implementations.TokenAdapter;
+import com.gobarber.core.factories.UserFactory;
+
+import com.gobarber.inmemory.InMemoryUserRepository;
 
 import com.gobarber.app.ports.HttpRequest;
 
@@ -25,13 +24,7 @@ class CreateUserControllerTest {
 
   @BeforeEach
   void setUp() {
-    var usersRepository = new InMemoryUserRepository();
-    var usersUsecase = new UsersUsecase(usersRepository);
-    var hashAdapter = new HashAdapter(1000);
-    var tokenAdapter = new TokenAdapter();
-    var createUserService = new CreateUserService(usersRepository, usersUsecase, hashAdapter, tokenAdapter);
-
-    sut = new CreateUserController(createUserService);
+    sut = UserFactory.make(new InMemoryUserRepository()).createUserController();
   }
 
   @Test
