@@ -20,4 +20,12 @@ class AppointmentRepositoryErrorTest {
     assertEquals(AppointmentRepositoryError.Reason.NOT_FOUND, error.reason);
     assertEquals("Appointment with ID: \"appointment-123\" does not exist.", error.getMessage());
   }
+  @Test
+void shouldCreateBarberAlreadyBookedError() {
+  var error = AppointmentRepositoryError.barberAlreadyBooked("barber-123", "2026-12-14T10:00:00Z");
+
+  assertEquals(AppointmentRepositoryError.Reason.ALREADY_BOOKED, error.reason);
+  assertEquals("Barber \"barber-123\" already has an appointment at \"2026-12-14T10:00:00Z\".",
+      error.getMessage());
+  }
 }

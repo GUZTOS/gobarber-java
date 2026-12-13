@@ -23,4 +23,9 @@ public class AppointmentRepositoryError extends AppError {
     return new AppointmentRepositoryError(Reason.NOT_FOUND,
         "Appointment with ID: \"" + id + "\" does not exist.", 404);
   }
+  
+  public static AppointmentRepositoryError barberAlreadyBooked(String barberId, String date) {
+  return new AppointmentRepositoryError(Reason.ALREADY_BOOKED,
+      "Barber \"" + barberId + "\" already has an appointment at \"" + date + "\".", 406);
+  }
 }
