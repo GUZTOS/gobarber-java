@@ -6,12 +6,12 @@ import org.junit.jupiter.api.Test;
 
 class BarberRepositoryErrorTest {
   @Test
-  void shouldCreateAlreadyExistsErrorWithEmail() {
-    var error = BarberRepositoryError.alreadyExists("barber@doe.com");
+void shouldCreateAlreadyExistsErrorWithUserId() {
+  var error = BarberRepositoryError.alreadyExistsByUserId("user-123");
 
-    assertEquals(BarberRepositoryError.Reason.ALREADY_EXISTS, error.reason);
-    assertEquals("Barber with email \"barber@doe.com\" already exists.", error.getMessage());
-  }
+  assertEquals(BarberRepositoryError.Reason.ALREADY_EXISTS, error.reason);
+  assertEquals("Barber linked to user ID \"user-123\" already exists.", error.getMessage());
+}
 
   @Test
   void shouldCreateNotFoundErrorWithId() {
