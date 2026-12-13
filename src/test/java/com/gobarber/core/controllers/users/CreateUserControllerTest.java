@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 
+import com.gobarber.shared.BaseTest;
+
 import com.gobarber.domain.services.users.CreateUserService;
 
 import com.gobarber.core.factories.UserFactory;
@@ -15,16 +17,10 @@ import com.gobarber.inmemory.InMemoryUserRepository;
 
 import com.gobarber.app.ports.HttpRequest;
 
-class CreateUserControllerTest {
-  private final String name = "John Doe";
-  private final String email = "john@doe.com";
-  private final String password = "johndoe";
-  private final String location = "Somewhere Over the Rainbow";
-  private CreateUserController sut;
-
+class CreateUserControllerTest extends BaseTest<CreateUserController> {
   @BeforeEach
   void setUp() {
-    sut = UserFactory.make(new InMemoryUserRepository()).createUserController();
+    this.sut = UserFactory.make(new InMemoryUserRepository()).createUserController();
   }
 
   @Test

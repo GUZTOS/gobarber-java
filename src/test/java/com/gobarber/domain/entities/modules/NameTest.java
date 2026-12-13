@@ -2,7 +2,10 @@ package com.gobarber.domain.entities.modules;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import com.gobarber.shared.BaseTest;
 
 import static com.gobarber.shared.constants.DomainConstants.NAME_MAX_LENGTH;
 import static com.gobarber.shared.constants.DomainConstants.NAME_MIN_LENGTH;
@@ -10,15 +13,19 @@ import static com.gobarber.shared.constants.DomainConstants.NAME_MIN_LENGTH;
 import com.gobarber.domain.shared.Either;
 import com.gobarber.domain.shared.errors.InvalidNameError;
 
-class NameTest {
-  private static final Name.Factory nameFactory = new Name.Factory();
+class NameTest extends BaseTest<Name.Factory> {
+  // private static final Name.Factory nameFactory = new Name.Factory();
 
+  @BeforeEach
+  void setUp() {
+    this.sut = new Name.Factory();
+  }
   // The name can not be empty or blank then it must return a EMPTY_OR_BLANK error
   @Test
   void shouldNotBeAbleToCreateANewNameWithBlankName() {
     String invalidName = "";
 
-    var response = nameFactory.create(invalidName);
+    var response = this.sut.create(invalidName);
 
     assertTrue(response.isLeft());
 
@@ -32,9 +39,7 @@ class NameTest {
   // error
   @Test
   void shouldFailWhenNameIsTooShort() {
-    String invalidName = "Jo";
-
-    var response = nameFactory.create(invalidName);
+    var response = this.sut.create(invalidName);
 
     assertTrue(response.isLeft());
 
@@ -47,7 +52,7 @@ class NameTest {
   // If the name hits the maximum length then it must return a TOO_LONG error
   @Test
   void shouldFailWhenNameIsTooLong() {
-    var response = nameFactory.create("a".repeat(NAME_MAX_LENGTH + 1));
+    var response = this.sut.create("a".repeat(NAME_MAX_LENGTH + 1));
 
     assertTrue(response.isLeft());
 
@@ -60,9 +65,7 @@ class NameTest {
   // Must create a name if it hits correctly all the rules
   @Test
   void shouldBeAbleToCreateANewName() {
-    String name = "John Doe";
-
-    var response = nameFactory.create(name);
+    var response = this.sut.create(name);
 
     assertTrue(response.isRight());
 

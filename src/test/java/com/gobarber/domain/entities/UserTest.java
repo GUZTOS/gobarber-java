@@ -2,6 +2,8 @@ package com.gobarber.domain.entities;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.gobarber.shared.BaseTest;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -11,29 +13,20 @@ import com.gobarber.domain.shared.Either;
 import com.gobarber.domain.shared.errors.InvalidNameError;
 import com.gobarber.domain.shared.errors.InvalidUserError;
 
-class UserTest {
-  private final User.Factory userFactory = new User.Factory();
-  private final String name = "John Doe";
-  private final String email = "john@doe.com";
-  private final String password = "johndoe";
-  private final String location = "Somewhere Over the Rainbow";
-  private final String avatar = "avatar.png";
-  private final String newName = "Jane Doe";
-  private final String newPassword = "janedoe";
-  private final String newLocation = "Somewhere Over the Clouds";
-
+class UserTest extends BaseTest<User.Factory> {
   private Either<AppError, User> response;
   private User currentResponse;
 
   @BeforeEach
   void setUp() {
-    response = userFactory.create(new User.CreateProps(name, email, password, location, avatar));
+    sut = new User.Factory();
+    response = this.sut.create(new User.CreateProps(name, email, password, location));
     currentResponse = ((Either.Right<AppError, User>) response).value();
   }
 
   @Test
   void mustReturnInvalidNameErrorWhenNameIsInvalid() {
-    var response = userFactory.create(new User.CreateProps("Jo", email, password, location, avatar));
+    var response = this.sut.create(new User.CreateProps(invalidName, email, password, location));
 
     assertTrue(response.isLeft());
 
@@ -48,7 +41,7 @@ class UserTest {
   void mustNotUpdateUserWhenCurrentUserIsNull() {
     var updatedProps = User.UpdateProps.builder().name(newName).build();
 
-    var updatedResponse = userFactory.update(null, updatedProps);
+    var updatedResponse = this.sut.update(null, updatedProps);
 
     assertTrue(updatedResponse.isLeft());
 
@@ -65,7 +58,7 @@ class UserTest {
   void mustNotUpdateWhenBuilderIsEmpty() {
     var emptyProps = User.UpdateProps.builder().build();
 
-    var updatedResponse = userFactory.update(currentResponse, emptyProps);
+    var updatedResponse = this.sut.update(currentResponse, emptyProps);
 
     assertTrue(updatedResponse.isLeft());
 
@@ -78,7 +71,7 @@ class UserTest {
 
   @Test
   void mustNotUpdateUserWhenDataIsInvalid() {
-    var updatedResponse = userFactory.update(currentResponse, new User.UpdateProps("Ja", newPassword, newLocation));
+    var updatedResponse = this.sut.update(currentResponse, new User.UpdateProps("Ja", newPassword, newLocation));
 
     assertTrue(updatedResponse.isLeft());
 
@@ -95,14 +88,13 @@ class UserTest {
     assertEquals(email, currentResponse.email);
     assertEquals(password, currentResponse.password);
     assertEquals(location, currentResponse.location);
-    assertEquals(avatar, currentResponse.avatar);
   }
 
   @Test
   void mustUpdateOnlyPasswordAndLocationUsingBuilder() {
     var updatedProps = User.UpdateProps.builder().password(newPassword).location(newLocation).build();
 
-    var updatedResponse = userFactory.update(currentResponse, updatedProps);
+    var updatedResponse = this.sut.update(currentResponse, updatedProps);
 
     assertTrue(updatedResponse.isRight());
 
@@ -110,8 +102,8 @@ class UserTest {
 
     assertNotNull(updatedUser.getId());
     assertEquals(currentResponse.getId(), updatedUser.getId());
-    assertNotEquals(currentResponse.password, updatedUser.password); // Ensures new values are different from the old
-                                                                     // ones
+    // Ensures new values are different from the old ones
+    assertNotEquals(currentResponse.password, updatedUser.password);
     assertNotEquals(currentResponse.location, updatedUser.location);
     assertEquals(name, updatedUser.name.value); // Immutable data
     assertEquals(email, updatedUser.email);
@@ -121,7 +113,7 @@ class UserTest {
 
   @Test
   void mustUpdateUserWhenDataIsValid() {
-    var updatedResponse = userFactory.update(currentResponse, new User.UpdateProps(newName, newPassword, newLocation));
+    var updatedResponse = this.sut.update(currentResponse, new User.UpdateProps(newName, newPassword, newLocation));
 
     assertTrue(updatedResponse.isRight());
 

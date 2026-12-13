@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.gobarber.shared.BaseTest;
+
 import com.gobarber.inmemory.InMemoryUserRepository;
 
 import com.gobarber.domain.usecases.UsersUsecase;
@@ -19,14 +21,9 @@ import com.gobarber.domain.shared.Either;
 import com.gobarber.domain.shared.errors.InvalidNameError;
 import com.gobarber.domain.shared.errors.UserRepositoryError;
 
-class CreateUserServiceTest {
+class CreateUserServiceTest extends BaseTest<CreateUserService> {
   private record SutOutput(CreateUserService sut, InMemoryUserRepository usersRepository, HashAdapter hashAdapter,
       TokenAdapter tokenAdapter) {}
-
-  private final String name = "John Doe";
-  private final String email = "john@doe.com";
-  private final String password = "johndoe";
-  private final String location = "Somewhere Over the Rainbow";
 
   private SutOutput makeSut() {
     var usersRepository = new InMemoryUserRepository();
@@ -34,9 +31,9 @@ class CreateUserServiceTest {
     var hashAdapter = new HashAdapter(DEFAULT_HASH_ITERATIONS);
     var tokenAdapter = new TokenAdapter();
 
-    var sut = new CreateUserService(usersRepository, usersUsecase, hashAdapter, tokenAdapter);
+    this.sut = new CreateUserService(usersRepository, usersUsecase, hashAdapter, tokenAdapter);
 
-    return new SutOutput(sut, usersRepository, hashAdapter, tokenAdapter);
+    return new SutOutput(this.sut, usersRepository, hashAdapter, tokenAdapter);
   }
 
   private SutOutput env;

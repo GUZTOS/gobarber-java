@@ -5,38 +5,37 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class HashAdapterTest {
-  private final String password = "johndoe";
-  private HashAdapter sut;
+import com.gobarber.shared.BaseTest;
 
+class HashAdapterTest extends BaseTest<HashAdapter> {
   @BeforeEach
   void setUp() {
-    sut = new HashAdapter(1000);
+    this.sut = new HashAdapter(1000);
   }
 
   @Test
   void shouldGenerateDifferentHashesForSamePayload() {
-    String hash1 = sut.generateHash("12345678");
-    String hash2 = sut.generateHash("12345678");
+    String hash1 = this.sut.generateHash(password);
+    String hash2 = this.sut.generateHash(password);
 
     assertNotNull(hash1);
-    assertNotEquals("12345678", hash1);
+    assertNotEquals(password, hash1);
     assertNotEquals(hash1, hash2);
   }
 
   @Test
   void shouldReturnTrueWhenPayloadMatchesHash() {
-    String hashed = sut.generateHash(password);
+    String hashed = this.sut.generateHash(password);
 
-    assertTrue(sut.compareHash(password, hashed));
+    assertTrue(this.sut.compareHash(password, hashed));
   }
 
   @Test
   void shouldReturnFalseWhenPayloadDoesNotMatchOrHashIsMalformed() {
     String hashed = sut.generateHash(password);
 
-    assertFalse(sut.compareHash("wrongpassword", hashed));
-    assertFalse(sut.compareHash(password, "invalidhash"));
-    assertFalse(sut.compareHash(null, hashed));
+    assertFalse(this.sut.compareHash("wrongpassword", hashed));
+    assertFalse(this.sut.compareHash(password, "invalidhash"));
+    assertFalse(this.sut.compareHash(null, hashed));
   }
 }
