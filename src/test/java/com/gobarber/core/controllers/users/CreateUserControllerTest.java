@@ -62,7 +62,7 @@ class CreateUserControllerTest {
 
   @Test
   void shouldReturn406WhenEmailAlreadyExists() {
-    var request = new HttpRequest(Map.of("name", name, "email", email, "password", password, "location", location));  
+    var request = new HttpRequest(Map.of("name", name, "email", email, "password", password, "location", location));
 
     sut.execute(request);
 
