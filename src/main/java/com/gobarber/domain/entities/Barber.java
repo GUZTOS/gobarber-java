@@ -3,8 +3,6 @@ package com.gobarber.domain.entities;
 import com.gobarber.domain.bases.Entity;
 import com.gobarber.domain.interfaces.EntityFactory;
 
-import com.gobarber.domain.entities.interfaces.BarberProps;
-
 import com.gobarber.domain.shared.AppError;
 import com.gobarber.domain.shared.Either;
 
@@ -12,7 +10,10 @@ import com.gobarber.domain.shared.errors.InvalidBarberError;
 import com.gobarber.domain.shared.errors.InvalidNameError;
 import com.gobarber.domain.entities.modules.Name;
 
-public class Barber extends Entity<BarberProps> {
+public class Barber extends Entity<Barber.BarberProps> {
+  public record BarberProps(Name name, String location, String description, boolean openAtNight, boolean openOnWeekends,
+      String userId) {}
+  
   public record CreateProps(String name, String location, String description, boolean openAtNight,
       boolean openOnWeekends, String userId) {}
 
