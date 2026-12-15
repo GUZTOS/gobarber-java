@@ -1,4 +1,4 @@
-﻿package com.gobarber.inmemory;
+package com.gobarber.inmemory;
 
 import java.time.Instant;
 import java.util.LinkedList;
@@ -22,10 +22,8 @@ public class InMemoryAppointmentRepository implements IAppointmentRepository {
 
   @Override
   public Optional<Appointments> findByBarberIdAndDate(String barberId, Instant solicitedDate) {
-    return items.stream()
-        .filter(appointment -> Objects.equals(appointment.barberId, barberId)
-            && Objects.equals(appointment.solicitedDate, solicitedDate))
-        .findFirst();
+    return items.stream().filter(appointment -> Objects.equals(appointment.barberId, barberId)
+        && Objects.equals(appointment.solicitedDate, solicitedDate)).findFirst();
   }
 
   @Override
