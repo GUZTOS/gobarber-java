@@ -7,6 +7,7 @@ import com.gobarber.domain.entities.Barber;
 import com.gobarber.domain.interfaces.IBarberRepository;
 import com.gobarber.domain.shared.AppError;
 import com.gobarber.domain.shared.Either;
+import com.gobarber.domain.shared.errors.UserRepositoryError;
 import com.gobarber.domain.usecases.BarbersUsecase;
 import com.gobarber.domain.usecases.UsersUsecase;
 
@@ -36,6 +37,10 @@ public class CreateBarberService
 
   @Override
   public Either<AppError, Response> handle(Request request) {
+    if (request.userId() == null || request.userId().isBlank()) {
+      throw UserRepositoryError.notFound(request.userId());
+    }
+
     this.usersUsecase.checkUserDoesNotExists(request.userId());
     this.usecase.checkBarberAlreadyExists(request.userId());
 

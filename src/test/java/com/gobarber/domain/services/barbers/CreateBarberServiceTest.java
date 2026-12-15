@@ -86,6 +86,16 @@ class CreateBarberServiceTest extends BaseTest<CreateBarberService> {
   }
 
   @Test
+  void shouldNotCreateBarberWhenUserIdIsBlank() {
+    var error = assertThrows(UserRepositoryError.class, () -> {
+      env.sut().handle(new CreateBarberService.Request("John Barber", location, description, true, true, "   "));
+    });
+
+    assertEquals(UserRepositoryError.Reason.NOT_FOUND, error.reason);
+    assertTrue(env.barbersRepository().items.isEmpty());
+  }
+
+  @Test
   void shouldNotCreateBarberWhenUserDoesNotExist() {
     var error = assertThrows(UserRepositoryError.class, () -> {
       env.sut().handle(new CreateBarberService.Request("John Barber", location, description, true, true, "invalid-id"));
