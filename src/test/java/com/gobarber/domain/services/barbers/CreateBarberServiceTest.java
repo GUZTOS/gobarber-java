@@ -1,4 +1,4 @@
-package com.gobarber.domain.services.barbers;
+﻿package com.gobarber.domain.services.barbers;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -67,6 +67,22 @@ class CreateBarberServiceTest extends BaseTest<CreateBarberService> {
     assertFalse(data.output().openOnWeekends());
     assertEquals(user.getId(), data.output().userId());
     assertEquals(1, env.barbersRepository().items.size());
+  }
+
+  @Test
+  void shouldTrimLocationAndDescriptionWhenCreatingBarber() {
+    var user = registerUser();
+
+    var response = env.sut().handle(
+        new CreateBarberService.Request("John Barber", "  " + location + "  ", "  " + description + "  ", true, true,
+            user.getId()));
+
+    assertTrue(response.isRight());
+
+    var data = ((Either.Right<AppError, CreateBarberService.Response>) response).value();
+
+    assertEquals(location, data.output().location());
+    assertEquals(description, data.output().description());
   }
 
   @Test
