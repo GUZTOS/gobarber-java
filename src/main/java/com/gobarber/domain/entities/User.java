@@ -3,8 +3,6 @@ package com.gobarber.domain.entities;
 import com.gobarber.domain.bases.Entity;
 import com.gobarber.domain.interfaces.EntityFactory;
 
-import com.gobarber.domain.entities.interfaces.UserProps;
-
 import com.gobarber.domain.shared.AppError;
 import com.gobarber.domain.shared.Either;
 
@@ -13,7 +11,14 @@ import com.gobarber.domain.shared.errors.InvalidUserError;
 
 import com.gobarber.domain.entities.modules.Name;
 
-public class User extends Entity<UserProps> {
+public class User extends Entity<User.UserProps> {
+  // Replace for Value Objects
+  public record UserProps(Name name, String email, String password, String location, String avatar) {
+    public UserProps(Name name, String email, String password, String location) {
+      this(name, email, password, location, null);
+    }
+  }
+  
   // Type of what Create method must receive
   public record CreateProps(String name, String email, String password, String location, String avatar) {
     public CreateProps(String name, String email, String password, String location) {
