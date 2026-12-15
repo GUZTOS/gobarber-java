@@ -45,7 +45,7 @@ public class CreateBarberService
     this.usecase.checkBarberAlreadyExists(request.userId());
 
     String normalizedLocation = request.location() != null ? request.location().trim() : null;
-    String normalizedDescription = request.description() != null ? request.description().trim() : null;
+    String normalizedDescription = request.description() != null ? request.description().trim() : "";
 
     var barberOrError = this.entityFactory.create(new Barber.CreateProps(request.name(), normalizedLocation,
         normalizedDescription, request.openAtNight(), request.openOnWeekends(), request.userId()));

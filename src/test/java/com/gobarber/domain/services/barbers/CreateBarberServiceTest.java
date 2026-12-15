@@ -86,6 +86,22 @@ class CreateBarberServiceTest extends BaseTest<CreateBarberService> {
   }
 
   @Test
+  void shouldDefaultNullDescriptionToEmptyStringWhenCreatingBarber() {
+    var user = registerUser();
+
+    var response = env.sut()
+        .handle(new CreateBarberService.Request("John Barber", location, null, false, false, user.getId()));
+
+    assertTrue(response.isRight());
+
+    var data = ((Either.Right<AppError, CreateBarberService.Response>) response).value();
+
+    assertEquals("", data.output().description());
+    assertFalse(data.output().openAtNight());
+    assertFalse(data.output().openOnWeekends());
+  }
+
+  @Test
   void shouldNotCreateBarberWhenUserIdIsBlank() {
     var error = assertThrows(UserRepositoryError.class, () -> {
       env.sut().handle(new CreateBarberService.Request("John Barber", location, description, true, true, "   "));
