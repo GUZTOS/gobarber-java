@@ -1,4 +1,4 @@
-package com.gobarber.domain.usecases;
+﻿package com.gobarber.domain.usecases;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -76,5 +76,16 @@ class BarbersUsecaseTest extends BaseTest<BarbersUsecase> {
 
     assertEquals(BarberRepositoryError.Reason.NOT_FOUND, error.reason);
     assertEquals(BarberRepositoryError.notFound("non-existent-id").getMessage(), error.getMessage());
+  }
+
+  @Test
+  void shouldThrowWhenBarberIdIsNull() {
+    createAndSaveBarber();
+
+    var error = assertThrows(BarberRepositoryError.class, () -> {
+      env.sut().checkBarberDoesNotExists(null);
+    });
+
+    assertEquals(BarberRepositoryError.Reason.NOT_FOUND, error.reason);
   }
 }

@@ -1,7 +1,8 @@
-package com.gobarber.inmemory;
+﻿package com.gobarber.inmemory;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import com.gobarber.domain.entities.Barber;
@@ -15,12 +16,12 @@ public class InMemoryBarberRepository implements IBarberRepository {
 
   @Override
   public Optional<Barber> findById(String id) {
-    return items.stream().filter(barber -> barber.getId().equals(id)).findFirst();
+    return items.stream().filter(barber -> Objects.equals(barber.getId(), id)).findFirst();
   }
 
   @Override
   public Optional<Barber> findByUserId(String userId) {
-    return items.stream().filter(barber -> barber.userId.equals(userId)).findFirst();
+    return items.stream().filter(barber -> Objects.equals(barber.userId, userId)).findFirst();
   }
 
   @Override
