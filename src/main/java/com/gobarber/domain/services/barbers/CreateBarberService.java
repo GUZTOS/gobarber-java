@@ -1,4 +1,4 @@
-package com.gobarber.domain.services.barbers;
+﻿package com.gobarber.domain.services.barbers;
 
 import java.time.Instant;
 
@@ -39,8 +39,11 @@ public class CreateBarberService
     this.usersUsecase.checkUserDoesNotExists(request.userId());
     this.usecase.checkBarberAlreadyExists(request.userId());
 
-    var barberOrError = this.entityFactory.create(new Barber.CreateProps(request.name(), request.location(),
-        request.description(), request.openAtNight(), request.openOnWeekends(), request.userId()));
+    String normalizedLocation = request.location() != null ? request.location().trim() : null;
+    String normalizedDescription = request.description() != null ? request.description().trim() : null;
+
+    var barberOrError = this.entityFactory.create(new Barber.CreateProps(request.name(), normalizedLocation,
+        normalizedDescription, request.openAtNight(), request.openOnWeekends(), request.userId()));
 
     if (barberOrError instanceof Either.Left<AppError, Barber> left) {
       return Either.left(left.value());
