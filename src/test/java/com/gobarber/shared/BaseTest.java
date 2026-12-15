@@ -15,4 +15,13 @@ public abstract class BaseTest<S> {
   protected final String newPassword = "janedoe";
   protected final String newLocation = "Somewhere Over the Clouds";
   protected final String invalidName = "Jo";
+  protected final String barberName = "John Barber";
+  protected final String barberLocation = "Somewhere Over the Rainbow";
+  protected final String description = "I am a barber with a piano";
+  protected final Boolean openAtNight = true;
+  protected final Boolean openOnWeekends = true;
+  protected final String userId = "user-123-456";
+  protected final String newBarberName = "Jane Doe";
+  protected final String newBarberLocation = "Somewhere Over the Clouds";
+  protected final String newDescription = "I am a barber with a guitar";
 }
